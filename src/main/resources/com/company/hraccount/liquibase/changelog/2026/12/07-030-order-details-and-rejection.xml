@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="hr-vacation-order-details" author="hr-account">
+        <addColumn tableName="HR_VACATION">
+            <column name="ORDER_NUMBER" type="VARCHAR(100)"/>
+            <column name="ORDER_DATE" type="DATE"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="hr-period-rejection" author="hr-account">
+        <addColumn tableName="HR_VACATION">
+            <column name="REJECTED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="HR_ABSENCE">
+            <column name="REJECTED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="HR_BUSINESS_TRIP">
+            <column name="REJECTED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="HR_SICK_LEAVE">
+            <column name="REJECTED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

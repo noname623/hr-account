@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS"
+        logicalFilePath="com/company/hraccount/liquibase/changelog/2026/12/06-142456-af1a3f87.xml">
+    <changeSet id="1" author="hr">
+        <createTable tableName="HR_ABSENCE">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_ABSENCE"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="START_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="END_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EMPLOYEE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPTION" type="VARCHAR(1000)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="hr">
+        <createTable tableName="HR_BUSINESS_TRIP">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_BUSINESS_TRIP"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="START_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="END_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EMPLOYEE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="hr">
+        <createTable tableName="HR_DEPARTMENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_DEPARTMENT"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CODE" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ORGANIZATION_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="MAIN_DEPARTMENT_ID" type="UUID"/>
+            <column name="MANAGER_ID" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="hr">
+        <createTable tableName="HR_ORGANIZATION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_ORGANIZATION"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CODE" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="hr">
+        <createTable tableName="HR_POSITION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_POSITION"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CODE" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DEPARTMENT_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="hr">
+        <createTable tableName="HR_SICK_LEAVE">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_SICK_LEAVE"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="START_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="END_DATE" type="DATE"/>
+            <column name="EMPLOYEE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="7" author="hr">
+        <createTable tableName="HR_VACATION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_HR_VACATION"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LAST_MODIFED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_BY" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED_DATE" type="${offsetDateTime.type}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TYPE_" type="VARCHAR(255)"/>
+            <column name="START_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="END_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EMPLOYEE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="8" author="hr">
+        <addColumn tableName="HR_EMPLOYEE">
+            <column name="POSITION_ID" type="UUID"/>
+        </addColumn>
+
+        <addNotNullConstraint columnName="POSITION_ID" tableName="HR_EMPLOYEE"/>
+    </changeSet>
+    <changeSet id="9" author="hr">
+        <createIndex indexName="IDX_HR_ABSENCE_EMPLOYEE" tableName="HR_ABSENCE">
+            <column name="EMPLOYEE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="EMPLOYEE_ID" baseTableName="HR_ABSENCE"
+                                 constraintName="FK_HR_ABSENCE_ON_EMPLOYEE" referencedColumnNames="ID"
+                                 referencedTableName="HR_EMPLOYEE"/>
+    </changeSet>
+    <changeSet id="10" author="hr">
+        <createIndex indexName="IDX_HR_BUSINESS_TRIP_EMPLOYEE" tableName="HR_BUSINESS_TRIP">
+            <column name="EMPLOYEE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="EMPLOYEE_ID" baseTableName="HR_BUSINESS_TRIP"
+                                 constraintName="FK_HR_BUSINESS_TRIP_ON_EMPLOYEE" referencedColumnNames="ID"
+                                 referencedTableName="HR_EMPLOYEE"/>
+    </changeSet>
+    <changeSet id="11" author="hr">
+        <createIndex indexName="IDX_HR_DEPARTMENT_MAIN_DEPARTMENT" tableName="HR_DEPARTMENT">
+            <column name="MAIN_DEPARTMENT_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="MAIN_DEPARTMENT_ID" baseTableName="HR_DEPARTMENT"
+                                 constraintName="FK_HR_DEPARTMENT_ON_MAIN_DEPARTMENT" referencedColumnNames="ID"
+                                 referencedTableName="HR_DEPARTMENT"/>
+    </changeSet>
+    <changeSet id="12" author="hr">
+        <createIndex indexName="IDX_HR_DEPARTMENT_MANAGER" tableName="HR_DEPARTMENT">
+            <column name="MANAGER_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="MANAGER_ID" baseTableName="HR_DEPARTMENT"
+                                 constraintName="FK_HR_DEPARTMENT_ON_MANAGER" referencedColumnNames="ID"
+                                 referencedTableName="HR_EMPLOYEE"/>
+    </changeSet>
+    <changeSet id="13" author="hr">
+        <createIndex indexName="IDX_HR_DEPARTMENT_ORGANIZATION" tableName="HR_DEPARTMENT">
+            <column name="ORGANIZATION_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="ORGANIZATION_ID" baseTableName="HR_DEPARTMENT"
+                                 constraintName="FK_HR_DEPARTMENT_ON_ORGANIZATION" referencedColumnNames="ID"
+                                 referencedTableName="HR_ORGANIZATION"/>
+    </changeSet>
+    <changeSet id="14" author="hr">
+        <createIndex indexName="IDX_HR_POSITION_DEPARTMENT" tableName="HR_POSITION">
+            <column name="DEPARTMENT_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="DEPARTMENT_ID" baseTableName="HR_POSITION"
+                                 constraintName="FK_HR_POSITION_ON_DEPARTMENT" referencedColumnNames="ID"
+                                 referencedTableName="HR_DEPARTMENT"/>
+    </changeSet>
+    <changeSet id="15" author="hr">
+        <createIndex indexName="IDX_HR_SICK_LEAVE_EMPLOYEE" tableName="HR_SICK_LEAVE">
+            <column name="EMPLOYEE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="EMPLOYEE_ID" baseTableName="HR_SICK_LEAVE"
+                                 constraintName="FK_HR_SICK_LEAVE_ON_EMPLOYEE" referencedColumnNames="ID"
+                                 referencedTableName="HR_EMPLOYEE"/>
+    </changeSet>
+    <changeSet id="16" author="hr">
+        <createIndex indexName="IDX_HR_EMPLOYEE_POSITION" tableName="HR_EMPLOYEE">
+            <column name="POSITION_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="POSITION_ID" baseTableName="HR_EMPLOYEE"
+                                 constraintName="FK_HR_EMPLOYEE_ON_POSITION" referencedColumnNames="ID"
+                                 referencedTableName="HR_POSITION"/>
+    </changeSet>
+    <changeSet id="17" author="hr">
+        <createIndex indexName="IDX_HR_VACATION_EMPLOYEE" tableName="HR_VACATION">
+            <column name="EMPLOYEE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="EMPLOYEE_ID" baseTableName="HR_VACATION"
+                                 constraintName="FK_HR_VACATION_ON_EMPLOYEE" referencedColumnNames="ID"
+                                 referencedTableName="HR_EMPLOYEE"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- DO NOT REMOVE. This changelog is required for employee management. -->
+
+    <changeSet id="1" author="hr" context="!cuba">
+
+        <createTable tableName="HR_EMPLOYEE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="POSITION" type="${uuid.type}"/>
+            <column name="VERSION" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="USERNAME" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FIRST_NAME" type="varchar(255)"/>
+            <column name="LAST_NAME" type="varchar(255)"/>
+            <column name="PASSWORD" type="varchar(255)"/>
+            <column name="EMAIL" type="varchar(255)"/>
+            <column name="ACTIVE" type="boolean"/>
+        </createTable>
+
+    </changeSet>
+
+    <changeSet id="2" author="hr" context="!cuba">
+        <createIndex indexName="IDX_HR_USER_ON_USERNAME"
+                     tableName="HR_EMPLOYEE" unique="true">
+            <column name="USERNAME"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

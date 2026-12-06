@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="hr-audit-columns-nullable" author="hr-account">
+        <dropNotNullConstraint tableName="HR_ABSENCE" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_ABSENCE" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_ABSENCE" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_ABSENCE" columnName="LAST_MODIFED_DATE"/>
+        <dropNotNullConstraint tableName="HR_BUSINESS_TRIP" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_BUSINESS_TRIP" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_BUSINESS_TRIP" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_BUSINESS_TRIP" columnName="LAST_MODIFED_DATE"/>
+        <dropNotNullConstraint tableName="HR_DEPARTMENT" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_DEPARTMENT" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_DEPARTMENT" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_DEPARTMENT" columnName="LAST_MODIFED_DATE"/>
+        <dropNotNullConstraint tableName="HR_ORGANIZATION" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_ORGANIZATION" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_ORGANIZATION" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_ORGANIZATION" columnName="LAST_MODIFED_DATE"/>
+        <dropNotNullConstraint tableName="HR_POSITION" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_POSITION" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_POSITION" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_POSITION" columnName="LAST_MODIFED_DATE"/>
+        <dropNotNullConstraint tableName="HR_SICK_LEAVE" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_SICK_LEAVE" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_SICK_LEAVE" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_SICK_LEAVE" columnName="LAST_MODIFED_DATE"/>
+        <dropNotNullConstraint tableName="HR_VACATION" columnName="DELETED_BY"/>
+        <dropNotNullConstraint tableName="HR_VACATION" columnName="DELETED_DATE"/>
+        <dropNotNullConstraint tableName="HR_VACATION" columnName="LAST_MODIFED_BY"/>
+        <dropNotNullConstraint tableName="HR_VACATION" columnName="LAST_MODIFED_DATE"/>
+    </changeSet>
+</databaseChangeLog>
