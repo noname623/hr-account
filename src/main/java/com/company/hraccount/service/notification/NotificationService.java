@@ -94,12 +94,43 @@ public class NotificationService {
     }
 
     public void absenceRecorded(UUID absenceId, Employee employee, LocalDate start, boolean sickLeave) {
-        String subject = sickLeave ? "Зарегистрирован больничный" : "Зарегистрировано отсутствие";
-        String body = "%s: зарегистрировано отсутствие с %s.".formatted(fullName(employee), DATE.format(start));
-        notifyManager(employee, absenceId, sickLeave ? "SICK_LEAVE_RECORDED" : "ABSENCE_RECORDED",
-                start, subject, body);
+        periodRecorded(absenceId, employee, start, sickLeave ? "Больничный" : "Отсутствие");
     }
 
+    public void periodRecorded(UUID id, Employee employee, LocalDate start, String kind) {
+        String body = "%s: %s с %s.".formatted(fullName(employee), kind, DATE.format(start));
+        String title = kind + ": запись оформлена";
+        notifyRecipient(employee, id, "PERIOD_RECORDED", start, title, body);
+        notifyManager(employee, id, "PERIOD_RECORDED", start, title, body);
+    }
+
+    public enum RequestEvent { MANAGER_REVIEW, HR_REVIEW, MANAGER_SUBMITTED, APPROVED, REJECTED }
+
+    public void requestEvent(UUID id, UUID employeeId, UUID managerId, UUID organizationId,
+                             LocalDate start, String kind, RequestEvent event) {
+        var employee = internalEmployee(employeeId);
+        String title = kind.equals("absence") ? "Заявка на отсутствие" : "Заявка на больничный";
+        String status = switch (event) {
+            case MANAGER_REVIEW -> "Требуется согласование руководителя";
+            case HR_REVIEW -> "Требуется согласование отдела кадров";
+            case MANAGER_SUBMITTED -> "Руководитель передал заявку в отдел кадров";
+            case APPROVED -> "Отдел кадров согласовал заявку";
+            case REJECTED -> "Заявка отклонена";
+        };
+        String body = "%s. Сотрудник: %s. Начало: %s.".formatted(status, fullName(employee), DATE.format(start));
+        List<Employee> recipients = switch (event) {
+            case MANAGER_REVIEW -> List.of(internalEmployee(managerId));
+            case HR_REVIEW -> employees.findActiveByOrganizationAndResourceRole(organizationId, HrAdminResourceRole.CODE);
+            default -> List.of(employee);
+        };
+        if (recipients.isEmpty()) throw new CustomValidationException(HttpStatus.CONFLICT,
+                "В организации не назначен получатель из отдела кадров");
+        for (var recipient : recipients) notifyRecipient(recipient, id, event.name(), start, title, body);
+    }
+
+    private Employee internalEmployee(UUID id) {
+        return employees.getDataManager().unconstrained().load(Employee.class).id(id).fetchPlan(FetchPlan.LOCAL).one();
+    }
     public void vacationOrderSignedByHr(Vacation vacation) {
         Employee employee = vacation.getEmployee();
         notifyManager(employee, vacation.getId(), "VACATION_ORDER_HR_SIGNED", vacation.getStartDate(),
@@ -151,9 +182,9 @@ public class NotificationService {
         message.setSubject(subject);
         message.setBody(body);
         message.setCreatedAt(OffsetDateTime.now());
-        if (isMailAddress(recipient.getEmail())) {
-            message.setEmailAddress(recipient.getEmail().strip());
-        }
+        if (!isMailAddress(recipient.getEmail())) throw new CustomValidationException(HttpStatus.CONFLICT,
+                "Укажите электронную почту получателя: " + fullName(recipient));
+        message.setEmailAddress(recipient.getEmail().strip());
         notifications.save(message);
     }
 

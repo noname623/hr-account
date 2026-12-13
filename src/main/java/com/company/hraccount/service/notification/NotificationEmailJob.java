@@ -21,11 +21,9 @@ public class NotificationEmailJob implements Job {
 
     @Override
     public void execute(JobExecutionContext context) {
-        if (smtpEnabled) {
-            authenticator.runWithSystem(() -> {
-                notifications.queuePendingEmails();
-                emailer.processQueuedEmails();
-            });
-        }
+        authenticator.runWithSystem(() -> {
+            notifications.queuePendingEmails();
+            if (smtpEnabled) emailer.processQueuedEmails();
+        });
     }
 }

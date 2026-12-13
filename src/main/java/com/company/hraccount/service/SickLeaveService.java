@@ -38,7 +38,7 @@ public class SickLeaveService {
             @RestParam("employeeId") UUID employeeId,
             @RestParam("startDate") LocalDate startDate,
             @RestParam("endDate") LocalDate endDate) {
-        writeAccess.check(PeriodWriteAccess.ABSENCES);
+        writeAccess.checkNonVacationCreate();
         var saved = save(sickLeaveRepository.create(), employeeId, startDate, endDate);
         notificationService.absenceRecorded(saved.getId(), saved.getEmployee(), saved.getStartDate(), true);
         return saved;

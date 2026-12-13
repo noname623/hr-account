@@ -39,7 +39,7 @@ public class AbsenceService {
             @RestParam("startDate") LocalDate startDate,
             @RestParam("endDate") LocalDate endDate,
             @RestParam("description") String description) {
-        writeAccess.check(PeriodWriteAccess.ABSENCES);
+        writeAccess.checkNonVacationCreate();
         var saved = save(absenceRepository.create(), employeeId, startDate, endDate, description);
         notificationService.absenceRecorded(saved.getId(), saved.getEmployee(), saved.getStartDate(), false);
         return saved;

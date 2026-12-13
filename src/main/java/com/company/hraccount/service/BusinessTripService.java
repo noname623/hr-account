@@ -13,12 +13,15 @@ import io.jmix.rest.annotation.RestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.company.hraccount.service.notification.NotificationService;
 import java.time.LocalDate;
 import java.util.UUID;
 
 @RestService("businessTripService")
 @Transactional
 public class BusinessTripService {
+    @Autowired
+    private NotificationService notifications;
     @Autowired
     private BusinessTripRepository businessTripRepository;
     @Autowired
@@ -35,8 +38,10 @@ public class BusinessTripService {
             @RestParam("employeeId") UUID employeeId,
             @RestParam("startDate") LocalDate startDate,
             @RestParam("endDate") LocalDate endDate) {
-        writeAccess.check(PeriodWriteAccess.ABSENCES);
-        return save(businessTripRepository.create(), employeeId, startDate, endDate);
+        writeAccess.checkNonVacationCreate();
+        var saved = save(businessTripRepository.create(), employeeId, startDate, endDate);
+        notifications.periodRecorded(saved.getId(), saved.getEmployee(), saved.getStartDate(), "Командировка");
+        return saved;
     }
 
     @RestMethod(httpMethods = RestHttpMethod.POST)

@@ -14,12 +14,15 @@ import io.jmix.rest.annotation.RestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.company.hraccount.service.notification.NotificationService;
 import java.time.LocalDate;
 import java.util.UUID;
 
 @RestService("vacationService")
 @Transactional
 public class VacationService {
+    @Autowired
+    private NotificationService notifications;
     @Autowired
     private VacationRepository vacationRepository;
     @Autowired
@@ -38,7 +41,9 @@ public class VacationService {
             @RestParam("endDate") LocalDate endDate,
             @RestParam("type") VacationType type) {
         writeAccess.check(PeriodWriteAccess.VACATIONS);
-        return save(vacationRepository.create(), employeeId, startDate, endDate, type);
+        var saved = save(vacationRepository.create(), employeeId, startDate, endDate, type);
+        notifications.periodRecorded(saved.getId(), saved.getEmployee(), saved.getStartDate(), "Отпуск");
+        return saved;
     }
 
     @RestMethod(httpMethods = RestHttpMethod.POST)

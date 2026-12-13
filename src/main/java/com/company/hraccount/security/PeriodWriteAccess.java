@@ -16,6 +16,12 @@ public class PeriodWriteAccess {
         this.accessManager = accessManager;
     }
 
+    public void checkNonVacationCreate() {
+        SpecificOperationAccessContext hr = new SpecificOperationAccessContext(VACATIONS);
+        accessManager.applyRegisteredConstraints(hr);
+        if (!hr.isPermitted()) check(ABSENCES);
+    }
+
     public void check(String operation) {
         SpecificOperationAccessContext context = new SpecificOperationAccessContext(operation);
         accessManager.applyRegisteredConstraints(context);
